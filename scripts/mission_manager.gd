@@ -48,12 +48,21 @@ func _defs() -> Array:
 	var mid := Vector3(px, 0.0, rz)
 	return [
 		{
-			"id": "duomo", "title": "MISSION 1:  LIBERATE THE DUOMO", "reward": 300,
-			"brief": "The Germans hold the cathedral square. Arm yourself, take the steps, hold the church and raise our flag.",
+			"id": "night", "title": "MISSION 1:  NIGHTLY INFILTRATION INTO FLORENCE", "reward": 250, "night": true,
+			"brief": "Chas Boden, call sign GHOSTHOUND. Florence, 1944, night. Draw supplies from the safe house and slip through the sentries to the Duomo. Quietly, if you can.",
 			"steps": [
 				{"type": "flag", "key": "took_supplies", "text": "Open the supply chest in the safe house", "pos_fn": "kit_pos"},
-				{"type": "goto", "pos": Vector3(-52, 0, 0), "radius": 7.0, "text": "Cross the piazza to the Duomo steps",
-					"spawn": [Vector3(-70, 0, -14), Vector3(-66, 0, 16), Vector3(-60, 0, -2), Vector3(-76, 0, 6)]},
+				{"type": "goto", "pos": Vector3(-60, 0, 20), "radius": 8.0, "text": "Move through the dark streets toward the Duomo",
+					"spawn": [Vector3(-70, 0, 36), Vector3(-80, 0, 24)]},
+				{"type": "kill", "count": 3, "text": "Silence the sentries on the piazza: {left} left", "pos": Vector3(-56, 0, 8),
+					"spawn": [Vector3(-82, 0, 0), Vector3(-76, 0, -10), Vector3(-66, 0, 12)]},
+				{"type": "goto", "pos": Vector3(-52, 0, 0), "radius": 6.0, "text": "Reach the Duomo steps unseen"},
+			],
+		},
+		{
+			"id": "duomo", "title": "MISSION 2:  LIBERATE THE DUOMO", "reward": 300,
+			"brief": "Dawn. The Germans hold the cathedral square. Take the steps, hold the church and raise our flag.",
+			"steps": [
 				{"type": "kill", "count": 6, "text": "Clear the piazza: {left} Germans left",
 					"pos": Vector3(-52, 0, 0),
 					"spawn": [Vector3(-80, 0, -22), Vector3(-82, 0, 22), Vector3(-56, 0, -26), Vector3(-56, 0, 26), Vector3(-90, 0, 0), Vector3(-44, 0, -30)]},
@@ -65,7 +74,7 @@ func _defs() -> Array:
 			],
 		},
 		{
-			"id": "signoria", "title": "MISSION 2:  FREE THE SIGNORIA", "reward": 350,
+			"id": "signoria", "title": "MISSION 3:  FREE THE SIGNORIA", "reward": 350,
 			"brief": "Piazza della Signoria is the Germans' command post, in the shadow of Palazzo Vecchio. Take the square and fly our flag from the palazzo steps.",
 			"steps": [
 				{"type": "goto", "pos": Vector3(-28, 0, 100), "radius": 9.0, "text": "Follow Via dei Calzaiuoli south to Piazza della Signoria"},
@@ -76,7 +85,7 @@ func _defs() -> Array:
 			],
 		},
 		{
-			"id": "uffizi", "title": "MISSION 3:  THE UFFIZI JOB", "reward": 450,
+			"id": "uffizi", "title": "MISSION 4:  THE UFFIZI JOB", "reward": 450,
 			"brief": "The Germans are crating the Uffizi's paintings for shipment north. Get into the courtyard, take them back and carry them to the Loggia.",
 			"steps": [
 				{"type": "goto", "pos": Vector3(-14, 0, 128), "radius": 6.0, "text": "Enter the Uffizi courtyard, south of the Loggia"},
@@ -90,12 +99,37 @@ func _defs() -> Array:
 			],
 		},
 		{
-			"id": "club", "title": "MISSION 4:  A NIGHT AT IL GATTO NERO", "reward": 600,
-			"brief": "The garrison's Oberst drinks at Il Gatto Nero every night, and keeps his ledger on the bar: routes, rations, informers. Go in, get it, get out.",
+			"id": "dumps", "title": "MISSION 5:  BLOW THE AMMO DUMPS", "reward": 500,
+			"brief": "The Germans have stacked ammunition in Piazza Santa Croce for their last stand. Plant the charges, then get clear before they go up.",
+			"steps": [
+				{"type": "goto", "pos": Vector3(104, 0, 78), "radius": 8.0, "text": "Head east to Piazza Santa Croce"},
+				{"type": "kill", "count": 6, "text": "Clear the guards: {left} left", "pos": Vector3(104, 0, 84),
+					"spawn": [Vector3(90, 0, 96), Vector3(120, 0, 94), Vector3(100, 0, 98), Vector3(108, 0, 90), Vector3(92, 0, 72), Vector3(120, 0, 72)]},
+				{"type": "use", "uses": [Vector3(94, 0, 84), Vector3(114, 0, 84), Vector3(104, 0, 94)], "text": "Plant the charges: {left} left",
+					"prompt": "Plant the charge", "kind": "charge"},
+				{"type": "goto", "pos": Vector3(104, 0, 20), "radius": 8.0, "text": "Run! The charges blow in seconds", "detonate": true},
+			],
+		},
+		{
+			"id": "hostages", "title": "MISSION 6:  FREE THE HOSTAGES", "reward": 550,
+			"brief": "Three Florentines are being held at gunpoint in the cathedral square, a reprisal for last night. Kill the guards and cut them loose.",
+			"steps": [
+				{"type": "goto", "pos": Vector3(-60, 0, 0), "radius": 8.0, "text": "Return to the cathedral piazza"},
+				{"type": "kill", "count": 7, "text": "Take out the captors: {left} left", "pos": Vector3(-70, 0, 0),
+					"spawn": [Vector3(-82, 0, -16), Vector3(-82, 0, 16), Vector3(-62, 0, -24), Vector3(-62, 0, 24), Vector3(-86, 0, 0), Vector3(-76, 0, -6), Vector3(-76, 0, 6)]},
+				{"type": "use", "uses": [Vector3(-70, 0, -12), Vector3(-66, 0, 12), Vector3(-74, 0, 2)], "text": "Cut the hostages loose: {left} left",
+					"prompt": "Cut the hostage loose", "kind": "hostage"},
+			],
+		},
+		{
+			"id": "club", "title": "MISSION 7:  A NIGHT AT IL GATTO NERO", "reward": 700, "night": true,
+			"brief": "Oberst Brandt, the garrison's butcher, drinks at Il Gatto Nero every night, with his ledger on the bar. Kill him, take the ledger, get out.",
 			"steps": [
 				{"type": "goto", "pos_city": "club_door", "radius": 4.0, "text": "Find Il Gatto Nero: look for the pink neon off Piazza della Signoria"},
 				{"type": "kill", "count": 7, "text": "The officers have noticed you: {left} left", "pos_city": "club_floor",
 					"spawn_city": "club_seats", "exact": true},
+				{"type": "kill", "count": 1, "text": "Assassinate Oberst Brandt", "pos_city": "club_floor",
+					"boss_city": "club_floor", "boss_rank": "Oberst", "boss_hp": 260.0, "exact": true},
 				{"type": "flag", "key": "club_ledger", "text": "Take the Oberst's ledger from the bar", "pos_city": "club_ledger"},
 				{"type": "goto", "pos": Vector3(-48, 0, 70), "radius": 8.0, "text": "Slip away up Via dei Calzaiuoli",
 					"ambush_at": Vector3(-82, 0, 100), "ambush_range": 12.0,
@@ -103,24 +137,28 @@ func _defs() -> Array:
 			],
 		},
 		{
-			"id": "croce", "title": "MISSION 5:  THE BELLS OF SANTA CROCE", "reward": 500,
-			"brief": "The bell of Santa Croce is the signal for the partisans across the city. Ring it, then hold the piazza while they rally.",
+			"id": "croce", "title": "MISSION 8:  THE BELLS OF SANTA CROCE", "reward": 600,
+			"brief": "The bell of Santa Croce is the signal for the partisans across the city. Ring it, hold the piazza, then run: the Gestapo are coming.",
 			"steps": [
 				{"type": "goto", "pos": Vector3(104, 0, 78), "radius": 8.0, "text": "Cross to Piazza Santa Croce, in the east of the city"},
 				{"type": "use", "pos": Vector3(104, 0, 68), "text": "Ring the bell at the church door", "prompt": "Ring the bell"},
 				{"type": "kill", "count": 10, "text": "Hold the piazza: {left} Germans in the counterattack", "pos": Vector3(104, 0, 82),
 					"spawn": [Vector3(86, 0, 96), Vector3(126, 0, 96), Vector3(100, 0, 98), Vector3(110, 0, 92), Vector3(90, 0, 72),
 						Vector3(122, 0, 72), Vector3(96, 0, 84), Vector3(116, 0, 84), Vector3(104, 0, 98), Vector3(88, 0, 90)]},
+				{"type": "goto", "pos_city": "spawn_pos", "radius": 5.0, "text": "THE CHASE: the Gestapo are on your heels. Make it back to the safe house!",
+					"ambush_at": Vector3(104, 0, 82), "ambush_range": 60.0,
+					"ambush": [Vector3(92, 0, 60), Vector3(116, 0, 60), Vector3(104, 0, 56), Vector3(80, 0, 70), Vector3(124, 0, 70), Vector3(104, 0, 50)]},
 			],
 		},
 		{
-			"id": "pv", "title": "MISSION 6:  CROSS THE PONTE VECCHIO", "reward": 600,
-			"brief": "The Americans are across the Arno. The Germans hold the old bridge. Fight your way over to the Pitti side.",
+			"id": "pv", "title": "MISSION 9:  AIR RAID ON THE PONTE VECCHIO", "reward": 800,
+			"brief": "Allied bombers are hitting the river crossings tonight. The Germans hold the old bridge. Take it, and stay out from under the bombs.",
 			"steps": [
 				{"type": "goto", "pos": north_end, "radius": 8.0, "text": "Head south to the Ponte Vecchio (follow the marker)"},
 				{"type": "kill", "count": 6, "text": "Take the north end of the bridge: {left} Germans left",
 					"pos": mid,
 					"spawn": [mid + Vector3(-3, 0, -10), mid + Vector3(3, 0, -6), mid + Vector3(-3, 0, -2), mid + Vector3(3, 0, 2), mid + Vector3(-3, 0, 6), mid + Vector3(3, 0, 10)]},
+				{"type": "survive", "time": 40.0, "text": "AIR RAID! Keep moving, stay clear of the bombs: {left}s", "pos": mid},
 				{"type": "goto", "pos": south_end, "radius": 6.0, "text": "Cross the bridge: they're reinforcing the south bank",
 					"ambush_at": mid, "ambush_range": 22.0,
 					"ambush": [south_end + Vector3(-4, 0, 6), south_end + Vector3(4, 0, 8), south_end + Vector3(0, 0, 14), south_end + Vector3(-6, 0, 12), south_end + Vector3(6, 0, 4), south_end + Vector3(0, 0, 3)]},
@@ -128,12 +166,17 @@ func _defs() -> Array:
 			],
 		},
 		{
-			"id": "pitti", "title": "MISSION 7:  STORM PALAZZO PITTI", "reward": 1000,
-			"brief": "The last German strongpoint is the Medici's old palace across the river. Take the square and raise the flag over Florence.",
+			"id": "pitti", "title": "FINAL MISSION:  THE BATTLE OF FLORENCE", "reward": 2000,
+			"brief": "The last German strongpoint is the Medici's old palace across the river. Defeat the Nazi bastards, and raise the flag over Florence.",
 			"steps": [
 				{"type": "kill", "count": 12, "text": "Storm the piazza: {left} Germans left", "pos": Vector3(-46, 0, 302),
 					"spawn": [Vector3(-90, 0, 300), Vector3(-70, 0, 296), Vector3(-60, 0, 310), Vector3(-46, 0, 296), Vector3(-30, 0, 310), Vector3(-20, 0, 300),
 						Vector3(-46, 0, 312), Vector3(-80, 0, 310), Vector3(-10, 0, 296), Vector3(-100, 0, 300), Vector3(-56, 0, 304), Vector3(-36, 0, 304)]},
+				{"type": "kill", "count": 10, "text": "Break the counterattack: {left} left", "pos": Vector3(-46, 0, 302),
+					"spawn": [Vector3(-92, 0, 306), Vector3(-72, 0, 312), Vector3(-62, 0, 298), Vector3(-48, 0, 310), Vector3(-32, 0, 296), Vector3(-22, 0, 312),
+						Vector3(-12, 0, 302), Vector3(-82, 0, 296), Vector3(-102, 0, 310), Vector3(-40, 0, 300)]},
+				{"type": "kill", "count": 1, "text": "Kill the Stadtkommandant", "pos": Vector3(-46, 0, 302),
+					"boss": Vector3(-46, 0, 308), "boss_rank": "Generalmajor", "boss_hp": 420.0},
 				{"type": "use", "pos": Vector3(-46, 0, 296), "text": "Raise the flag over Palazzo Pitti", "prompt": "Raise the flag"},
 			],
 		},
@@ -145,7 +188,8 @@ func _defs() -> Array:
 func start(i: int) -> void:
 	if i >= _missions.size():
 		complete_all = true
-		_say_banner("THE CITY IS FREE", "All missions complete. Keep fighting, or wander Florence.")
+		_say_banner("FLORENCE IS FREE", "4 August 1944. Chas Boden did not change what history records, but the city remembers the Ghosthound. Keep fighting, or wander Florence.")
+		_set_night(false)
 		_set_objective("", Vector3.INF)
 		return
 	mission_idx = i
@@ -154,6 +198,7 @@ func start(i: int) -> void:
 	_say_banner(String(m["title"]), String(m["brief"]))
 	if player != null and player.get("hud") != null:
 		player.get("hud").mission_title = String(m["title"])
+	_set_night(bool(m.get("night", false)))
 	_wait = 4.0
 	_after = func() -> void: _next_step()
 
@@ -185,6 +230,17 @@ func _next_step() -> void:
 		active_squad = _spawn_squad(list, bool(s.get("exact", false)))
 		if String(s["type"]) == "kill" and (need == 0 or need > active_squad.size()):
 			need = maxi(need, active_squad.size()) if need == 0 else active_squad.size()
+	if s.has("boss") or s.has("boss_city"):
+		var bp: Vector3 = s["boss"] if s.has("boss") else (city.get(String(s["boss_city"])) as Vector3)
+		var boss = director.call("spawn_mission_soldier", bp, bool(s.get("exact", false))) if director != null else null
+		if boss != null:
+			boss.rank = String(s.get("boss_rank", "Offizier"))
+			boss.health = float(s.get("boss_hp", 300.0))
+			active_squad.append(boss)
+			if String(s["type"]) == "kill":
+				need = maxi(need, 1) if list.is_empty() else need + 1
+	_surv_t = 0.0
+	_bomb_cd = 2.0
 	if String(s["type"]) == "use":
 		_flags_left = 0
 		var spots: Array = s["uses"] if s.has("uses") else [s["pos"]]
@@ -279,6 +335,20 @@ func _process(delta: float) -> void:
 		"goto":
 			var p: Vector3 = s["pos"] if s.has("pos") else (city.get(String(s["pos_city"])) as Vector3)
 			if Vector2(pp.x - p.x, pp.z - p.z).length() < float(s["radius"]):
+				if bool(s.get("detonate", false)):
+					_detonate()
+				_next_step()
+		"survive":
+			_surv_t += delta
+			_bomb_cd -= delta
+			if _bomb_cd <= 0.0:
+				_bomb_cd = randf_range(1.1, 2.0)
+				_drop_bomb(pp + Vector3(randf_range(-14, 14), 0, randf_range(-14, 14)) if randf() < 0.7 else pp + Vector3(randf_range(-2, 2), 0, randf_range(-2, 2)))
+			var left := maxi(0, int(ceil(float(s["time"]) - _surv_t)))
+			if left != _last_left:
+				_last_left = left
+				_set_objective(String(s["text"]).replace("{left}", str(left)), Vector3.INF)
+			if _surv_t >= float(s["time"]):
 				_next_step()
 		"flag":
 			if bool(Game.flags.get(String(s["key"]), false)):
@@ -302,6 +372,98 @@ func on_kill(s: Node) -> void:
 
 
 # ------------------------------------------------------------------ helpers
+
+var _surv_t := 0.0
+var _bomb_cd := 0.0
+var _last_left := -1
+var _charges: Array = []
+var _night := false
+var _day: Dictionary = {}
+
+
+## Dim the sky and sun for the night missions, and restore them afterwards.
+func _set_night(on: bool) -> void:
+	if on == _night:
+		return
+	var root := get_parent()
+	var we: WorldEnvironment = null
+	var sun: DirectionalLight3D = null
+	for c in root.get_children():
+		if c is WorldEnvironment:
+			we = c
+		elif c is DirectionalLight3D:
+			sun = c
+	if we == null or sun == null:
+		return
+	_night = on
+	var env := we.environment
+	var sky := env.sky.sky_material as ProceduralSkyMaterial
+	if on:
+		_day = {"amb": env.ambient_light_energy, "sun": sun.light_energy, "top": sky.sky_top_color, "hor": sky.sky_horizon_color,
+			"gh": sky.ground_horizon_color, "fog": env.fog_light_color, "ac": env.ambient_light_color}
+		env.ambient_light_energy = 0.34
+		env.ambient_light_color = Color(0.45, 0.5, 0.7)
+		sun.light_energy = 0.12
+		sun.light_color = Color(0.6, 0.7, 1.0)
+		sky.sky_top_color = Color(0.02, 0.03, 0.08)
+		sky.sky_horizon_color = Color(0.08, 0.09, 0.16)
+		sky.ground_horizon_color = Color(0.06, 0.06, 0.1)
+		env.fog_light_color = Color(0.06, 0.07, 0.12)
+	elif not _day.is_empty():
+		env.ambient_light_energy = _day["amb"]
+		env.ambient_light_color = _day["ac"]
+		sun.light_energy = _day["sun"]
+		sun.light_color = Color(1.0, 0.93, 0.80)
+		sky.sky_top_color = _day["top"]
+		sky.sky_horizon_color = _day["hor"]
+		sky.ground_horizon_color = _day["gh"]
+		env.fog_light_color = _day["fog"]
+
+
+## An air-raid bomb: a red warning ring, then a blast that hurts anything close.
+func _drop_bomb(at: Vector3) -> void:
+	var ring := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 5.0
+	cm.bottom_radius = 5.0
+	cm.height = 0.05
+	ring.mesh = cm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.1, 0.05, 0.35)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ring.material_override = mat
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	get_parent().add_child(ring)
+	ring.global_position = Vector3(at.x, 0.1, at.z)
+	var t := get_tree().create_timer(1.3)
+	t.timeout.connect(func() -> void:
+		if is_instance_valid(ring):
+			ring.queue_free()
+		_blast(Vector3(at.x, 0.5, at.z), 5.0, 45.0))
+
+
+func _blast(at: Vector3, radius: float, dmg: float) -> void:
+	FX.burst(self, at, Vector3.UP, "fire")
+	FX.burst(self, at, Vector3.UP, "dust")
+	FX.burst(self, at + Vector3(0, 1, 0), Vector3.UP, "fire")
+	FX.sound(self, at, "rifle", 8.0)
+	if director != null:
+		director.call("hear_noise", at, 90.0)
+	if player != null and is_instance_valid(player) and player.global_position.distance_to(at) < radius:
+		player.take_damage(dmg * (1.0 - player.global_position.distance_to(at) / radius * 0.6), at, Vector3.UP, null)
+	var sl: Array = director.get("soldiers").duplicate() if director != null else []
+	for s in sl:
+		if is_instance_valid(s) and (s as Node3D).global_position.distance_to(at) < radius and s.has_method("take_damage"):
+			s.take_damage(300.0, at, Vector3.UP, null)
+
+
+func _detonate() -> void:
+	for c in _charges:
+		_blast(c, 9.0, 80.0)
+	_charges.clear()
+	Game.say("The dumps go up!")
+
 
 func kit_pos() -> Vector3:
 	for c in get_tree().get_nodes_in_group("kit_crate"):
@@ -340,7 +502,16 @@ func _nearest_use() -> Vector3:
 func _make_flag(pos: Vector3, prompt_text: String, kind: String = "flag") -> Interactable:
 	var f := Interactable.new(true)
 	f.position = pos
-	if kind == "painting":
+	if kind == "charge":
+		f.add_box_mesh(Vector3(1.2, 0.8, 0.8), CityMaterials.flat(Color(0.3, 0.33, 0.22), 0.8), Vector3(0, 0.4, 0))
+		f.add_box_mesh(Vector3(1.22, 0.12, 0.82), CityMaterials.flat(Color(0.75, 0.1, 0.08), 0.8), Vector3(0, 0.55, 0))
+		f.add_box_shape(Vector3(1.2, 0.8, 0.8), Vector3(0, 0.4, 0))
+	elif kind == "hostage":
+		var hm: Node3D = HumanModel.create({"kind": "partisan", "face": 3, "top": Color(0.45, 0.4, 0.35), "bottom": Color(0.25, 0.22, 0.2)})
+		hm.scale = Vector3(1, 0.78, 1)
+		f.add_child(hm)
+		f.add_box_shape(Vector3(0.8, 1.4, 0.8), Vector3(0, 0.7, 0))
+	elif kind == "painting":
 		# a wooden shipping crate with a gilt frame leaning on it
 		f.add_box_mesh(Vector3(1.3, 1.0, 0.5), CityMaterials.flat(Color(0.45, 0.32, 0.18), 0.8), Vector3(0, 0.5, 0))
 		f.add_box_mesh(Vector3(0.9, 0.7, 0.06), CityMaterials.flat(Color(0.85, 0.65, 0.2), 0.4), Vector3(0, 0.8, 0.28))
@@ -357,6 +528,15 @@ func _make_flag(pos: Vector3, prompt_text: String, kind: String = "flag") -> Int
 			return
 		if kind == "painting":
 			Game.say("Painting recovered.")
+			_use_nodes.erase(f)
+			f.queue_free()
+		elif kind == "charge":
+			Game.say("Charge planted.")
+			_charges.append(f.global_position)
+			_use_nodes.erase(f)
+			f.interactable_done()
+		elif kind == "hostage":
+			Game.say("\"Grazie, grazie!\" The hostage runs for cover.")
 			_use_nodes.erase(f)
 			f.queue_free()
 		else:

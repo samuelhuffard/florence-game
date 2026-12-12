@@ -383,6 +383,7 @@ func _die(dir: Vector3, point: Vector3, amount: float, headshot: bool, source: N
 	collision_mask = 0
 	var impulse := dir.normalized() * (6.0 + amount * 0.12) + Vector3.UP * 2.0
 	model.die(impulse, point)
+	FX.gore_death(self, point, dir, headshot, global_position.y)
 	# loot
 	var world := get_tree().current_scene if get_tree().current_scene else get_tree().root
 	world.add_child(Coin.create(global_position + Vector3(0, 0.5, 0), rng.randi_range(8, 22)))

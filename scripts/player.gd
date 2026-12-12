@@ -112,7 +112,7 @@ func _ready() -> void:
 	# the body you see in third person (and whose shadow you see in first person)
 	var face_path := "res://assets/faces/chaz.png"
 	body = HumanModel.create({"kind": "partisan", "face": 0, "hat": "beret", "face_path": face_path,
-		"top": Color(0.35, 0.24, 0.15), "bottom": Color(0.24, 0.23, 0.21), "scarf": Color(0.7, 0.1, 0.08)})
+		"skin": Color(0.84, 0.62, 0.48), "hair": Color(0.24, 0.15, 0.08), "top": Color(0.35, 0.24, 0.15), "bottom": Color(0.24, 0.23, 0.21), "scarf": Color(0.7, 0.1, 0.08)})
 	body.shadow_lod = false
 	add_child(body)
 	_set_body_visible(false)

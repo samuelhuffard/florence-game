@@ -94,6 +94,8 @@ static func _face_mat(idx: int, path: String) -> StandardMaterial3D:
 		if tex == null:
 			tex = CityMaterials.load_tex("face_%d" % idx)
 		m.albedo_texture = tex
+		if path != "":
+			m.albedo_color = Color(0.86, 0.95, 1.04)  # cool a warm photo a little
 		m.roughness = 0.7
 		_mat_cache[key] = m
 	return _mat_cache[key]

@@ -61,7 +61,7 @@ func _initialize() -> void:
 	check(player != null, "mission manager found the player")
 	check(city.club_door != Vector3.INF, "the nightclub exists and has a door position")
 	var defs: Array = mm._missions
-	check(defs.size() >= 7, "at least seven missions are defined (%d)" % defs.size())
+	check(defs.size() >= 10, "at least ten missions are defined (%d)" % defs.size())
 	for mi in defs.size():
 		var m: Dictionary = defs[mi]
 		var steps: Array = m["steps"]
@@ -83,6 +83,10 @@ func _initialize() -> void:
 				await wait_frames(5)
 				var k := kill_squad()
 				check(k >= int(st["count"]), "[%s]   squad of %d spawned" % [m["id"], k])
+			elif String(st["type"]) == "survive":
+				player.global_position = Vector3(t.x, 0.2, t.z)
+				await wait_frames(150)
+				mm._surv_t = 9999.0
 			elif String(st["type"]) == "flag":
 				if t != Vector3.INF:
 					player.global_position = t + Vector3(0, 0.2, 1.5)

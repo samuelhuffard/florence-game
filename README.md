@@ -105,7 +105,9 @@ godot --path . --write-movie out.png --fixed-fps 10 --quit-after 8 -- --cam=... 
 
 ### Missions, map and tools
 
-- **Missions** (`scripts/mission_manager.gd`, auto-start; `-- --mission=N` starts at N, `--no-missions` skips them): 1 Liberate the Duomo, 2 Free the Signoria, 3 The Uffizi Job, 4 A Night at Il Gatto Nero (an officers' nightclub off the Signoria: kill the officers, take the ledger, slip away), 5 The Bells of Santa Croce, 6 Cross the Ponte Vecchio, 7 Storm Palazzo Pitti. The HUD shows the objective, a gold pointer on the compass and minimap, and a light beam at the target.
+- **Rated 18+.** Mature war game: heavy blood spray and spreading blood pools on kills, adult themes (hostages, assassination, a wartime nightclub). Not for children.
+- **Story:** you are Chas Boden, call sign GHOSTHOUND, an Allied soldier clearing the Nazis out of Florence, 1944. Historical events stay as they were; Chas does not change the outcome. His face comes from `assets/faces/chaz.png`.
+- **Missions** (`scripts/mission_manager.gd`, auto-start; `-- --mission=N` starts at N, 0-based; `--no-missions` skips them): 1 Nightly Infiltration into Florence (night), 2 Liberate the Duomo, 3 Free the Signoria, 4 The Uffizi Job, 5 Blow the Ammo Dumps (bombing), 6 Free the Hostages, 7 A Night at Il Gatto Nero (assassination), 8 The Bells of Santa Croce (ends in a chase), 9 Air Raid on the Ponte Vecchio, Final: The Battle of Florence (with a Generalmajor to kill). The HUD shows the objective, a gold pointer on the compass and minimap, and a light beam at the target.
 - **M** opens the full-screen map: the whole plan, named landmarks, shops by colour, enemies you can hear, your objective and the nightclub.
 - **F** uses a tool on what you are looking at: crowbar on a crate (better loot, loud), lockpick or crowbar on a locked hatch, or a rope at any wall with a flat roof above it (it hangs a climbable rope; E to climb). Weapons: pick up what soldiers drop with E; the armeria buys weapons back.
 
@@ -117,7 +119,7 @@ Headless physics tests. **Always pass `--fixed-fps 60`**; without it physics run
 godot --headless --fixed-fps 60 --path . -s tests/building_test.gd      # every door + every flight of stairs
 LIMIT=80 godot --headless --fixed-fps 60 --path . -s tests/climb_test.gd # a simulated player climbs street -> roof on real holds
 LIMIT=40 godot --headless --fixed-fps 60 --path . -s tests/interact_test.gd  # ladders, hatches, loot, shops, coins
-godot --headless --fixed-fps 60 --path . -s tests/mission_test.gd      # plays all seven missions end to end
+godot --headless --fixed-fps 60 --path . -s tests/mission_test.gd      # plays all ten missions end to end
 godot --headless --fixed-fps 60 --path . -s tests/gun_test.gd          # weapons, slots, selling, pickups
 godot --headless --fixed-fps 60 --path . -s tests/tools_test.gd        # rope, crowbar, lockpick
 godot --headless --fixed-fps 60 --path . -s tests/ai_test.gd           # patrols, spotting, combat, ragdoll, respawn, civilians

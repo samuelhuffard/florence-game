@@ -111,6 +111,45 @@ static func burst(n: Node, at: Vector3, normal: Vector3, kind: String = "dust") 
 	t.timeout.connect(p.queue_free)
 
 
+## Mature gore: a heavy spray, and a pool that spreads on the ground and stays for a while.
+static func gore_death(n: Node, at: Vector3, dir: Vector3, headshot: bool, floor_y: float) -> void:
+	burst(n, at, -dir, "blood")
+	burst(n, at + Vector3(0, 0.1, 0), Vector3.UP, "blood")
+	if headshot:
+		burst(n, at, Vector3.UP + dir * 0.5, "blood")
+		burst(n, at, dir, "blood")
+	blood_pool(n, Vector3(at.x, floor_y, at.z), 1.0 if headshot else 0.8)
+
+
+static func blood_pool(n: Node, at: Vector3, size: float) -> void:
+	var w := _world(n)
+	var old := w.get_tree().get_nodes_in_group("blood_pool")
+	if old.size() > 70:
+		for i in 10:
+			(old[i] as Node).queue_free()
+	var mi := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(1.4, 1.4)
+	mi.mesh = pm
+	if not _mats.has("pool"):
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(0.32, 0.01, 0.01, 0.9)
+		m.roughness = 0.25
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_mats["pool"] = m
+	mi.material_override = _mats["pool"]
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_to_group("blood_pool")
+	w.add_child(mi)
+	mi.global_position = at + Vector3(0, 0.025, 0)
+	mi.rotation.y = randf() * TAU
+	mi.scale = Vector3(0.15, 1, 0.15)
+	var target := size * randf_range(0.9, 1.4)
+	var tw := mi.create_tween()
+	tw.tween_property(mi, "scale", Vector3(target, 1, target * randf_range(0.7, 1.0)), 6.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
 # ------------------------------------------------------------------ sound
 
 static func _make_sound(kind: String) -> AudioStreamWAV:
